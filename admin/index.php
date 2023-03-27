@@ -1,3 +1,8 @@
+<?php
+include('../includes/connect.php');
+include('../functions/common_functions.php');
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,7 +47,7 @@
    <!-- button*10>a.nav-link.text-light.bg-info.my-1 -->
    <div class="button text-center">
     <button><a href="insert_products.php" class="nav-link text-light bg-info my-1">Insert Product</a></button>
-    <button><a href="" class="nav-link text-light bg-info my-1">View Products</a></button>
+    <button><a href="index.php?view_products" class="nav-link text-light bg-info my-1">View Products</a></button>
     <!-- get variable index.php?insert_categories -->
     <button><a href="index.php?insert_categories" class="nav-link text-light bg-info my-1">Insert categories</a></button>
     <button><a href="" class="nav-link text-light bg-info my-1">View categories</a></button>
@@ -80,7 +85,9 @@ if(isset($_GET['insert_brand'])){
 
 <!-- last child -->
 <div class="bg-info p-3 text-center footer">
-  <P>  Exploring -2023</P>
+<?php
+include('../includes/footer.php')
+?>
 </div>
 
  <!-- bootstrap js  link  -->
