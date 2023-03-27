@@ -15,6 +15,24 @@ include('../functions/common_functions.php');
  <!-- font awesome  -->
  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <link rel="stylesheet" href="../style.css">
+<style>
+
+.image_pro{
+
+width: 50px;
+height: 50px; 
+}
+.admin_image{
+  width: 100px;
+  object-fit: contain;
+}
+.img1
+{
+  width: 50px;
+height: 50px;  
+}
+
+</style>
 </head>
 <body>
 <!-- navbar -->
@@ -70,11 +88,14 @@ include('../functions/common_functions.php');
 if(isset($_GET['insert_categories'])){
   include('insert_categories.php');
 }
-
-
-
 if(isset($_GET['insert_brand'])){
   include('insert_brand.php');
+}
+if(isset($_GET['view_products'])){
+  include('view_products.php');
+}
+if(isset($_GET['edit_products'])){
+  include('edit_products.php');
 }
 ?>
 </div>
@@ -84,9 +105,9 @@ if(isset($_GET['insert_brand'])){
 
 
 <!-- last child -->
-<div class="bg-info p-3 text-center footer">
+<div class="bg-info p-1 text-center footer">
 <?php
-include('../includes/footer.php')
+include('../includes/footer.php');
 ?>
 </div>
 

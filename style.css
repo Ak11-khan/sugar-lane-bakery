@@ -16,10 +16,6 @@ object-fit: contain;
 /* aspect-ratio: 1/1; */
 }
 
-.admin_image{
-  width: 100px;
-  object-fit: contain;
-}
 
 .footer {
   position: fixed;
