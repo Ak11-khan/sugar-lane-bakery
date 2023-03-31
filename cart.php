@@ -133,10 +133,10 @@ cart();
          // fetching the product_id using mysqli_fetch_array
          $product_id=$row['product_id'];
          $select_products="select * from products where product_id=$product_id";
-         $result_products=mysqli_query($con,  $select_products);
+         $result_products=mysqli_query($con, $select_products);
          while($row_product_price=mysqli_fetch_array($result_products)){
-          $product_price= array($row_product_price['product_price']); //[9,8]
-          // fetching price not as an array ,single price
+          $product_price= array($row_product_price['product_price']); //[9,8]array form 
+          // fetching price not as an array ,single price from array rows
           $price_table=$row_product_price['product_price'];
           $product_title=$row_product_price['product_title'];
           $product_image1=$row_product_price['product_image1'];
@@ -153,32 +153,19 @@ cart();
           echo "<tr>
           <td>{$product_title}</td>
           <td><img src='./admin/product_images/{$product_image1}' alt='' class='cart_img'></td>
-          <td><input type='text' name='qty' id='' class='form-input w-50' ></td>";
+          <td><input type='text' name='qty' id='' class='form-input w-50'></td>";
   
       $get_ip_address = getIPAddress();
       if(isset($_POST['update_cart'])){
         // whatever value input in a input field stores in $quantity
        $quant=$_POST['qty'];
-       $select_cart="select * from cart_details where ip_address='$get_ip_address' and product_id=$product_id";
-       $result_cart=mysqli_query($con,$select_cart);
-       $row_cart=mysqli_fetch_array($result_cart);
-       $current_quantity = $row_cart['quantity'];
-       $current_price = $row_cart['product_price'];
-       $new_price = $price_table * $quant;
-       $update_cart="update cart_details set quantity='$quant', price=$new_price where ip_address='$get_ip_address' and product_id=$product_id";
-       echo "SQL query: ".$update_cart; // Output the SQL query to the page
-       $result_products_quantity=mysqli_query($con,$update_cart);
-       if (!$result_products_quantity) {
-           echo "Error: " . mysqli_error($con);
-       } else {
-           $total_price = $total_price - ($current_price * $current_quantity) + $new_price;
+      
+       $update_cart_p="update cart_details set quantity='$quant' where ip_address='$get_ip_address'";
+        $result_quantity=mysqli_query($con,$update_cart_p);
+       
+           $total_price = $total_price * $quant;
        }
-   }
-
-
-   
-
-
+  
       echo "<td><p><span>$</span>{$price_table}</p></td>
         <td><input type='checkbox' name='remove[]' value='{$product_id}'></td>
         <td>
@@ -188,12 +175,13 @@ cart();
           <input type='submit' value='Remove Cart' class='bg-info px-2 py-1 mx-2' name='remove_cart'>
         </td>
       </tr>";
-
-       }}
+      }}
+       
    
 } else{
   echo "<h2 class='text-center text-danger'>cart is empty</h2>";
 } 
+       
 ?>
  
     </tbody>

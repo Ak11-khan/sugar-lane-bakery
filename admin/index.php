@@ -16,11 +16,19 @@ include('../functions/common_functions.php');
  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <link rel="stylesheet" href="../style.css">
 <style>
+@media (max-width: 768){
 
+  
+}
 .image_pro{
 
 width: 50px;
 height: 50px; 
+}
+.image_peo{
+
+width: 60px;
+height: 60px; 
 }
 .admin_image{
   width: 100px;
@@ -44,7 +52,7 @@ height: 50px;
       <nav class="navbar navbar-expand-lg" >
         <ul class="navbar-nav">
           <li class="nav-item">
-           <a href="" class="nav-link">Welcome</a>
+           <a href="" class="nav-link">Welcome Admin</a>
           </li>
         </ul>
       </nav>
@@ -68,13 +76,13 @@ height: 50px;
     <button><a href="index.php?view_products" class="nav-link text-light bg-info my-1">View Products</a></button>
     <!-- get variable index.php?insert_categories -->
     <button><a href="index.php?insert_categories" class="nav-link text-light bg-info my-1">Insert categories</a></button>
-    <button><a href="" class="nav-link text-light bg-info my-1">View categories</a></button>
+    <button><a href="index.php?view_categories" class="nav-link text-light bg-info my-1">View categories</a></button>
     <button><a href="index.php?insert_brand" class="nav-link text-light bg-info my-1">Insert Brand</a></button>
-    <button><a href="" class="nav-link text-light bg-info my-1">View Brand</a></button>
-    <button><a href="" class="nav-link text-light bg-info my-1">All Orders</a></button>
-    <button><a href="" class="nav-link text-light bg-info my-1">All payments</a></button>
-    <button><a href="" class="nav-link text-light bg-info my-1">List users</a></button>
-    <button><a href="" class="nav-link text-light bg-info my-1">Logout</a></button>
+    <button><a href="index.php?view_brands" class="nav-link text-light bg-info my-1">View Brand</a></button>
+    <button><a href="index.php?list_orders" class="nav-link text-light bg-info my-1">All Orders</a></button>
+    <button><a href="index.php?list_payments" class="nav-link text-light bg-info my-1">All payments</a></button>
+    <button><a href="index.php?list_users" class="nav-link text-light bg-info my-1">List users</a></button>
+    <button><a href="../users_area/logout.php" class="nav-link text-light bg-info my-1">Logout</a></button>
    </div>
   </div>
 </div>
@@ -97,6 +105,47 @@ if(isset($_GET['view_products'])){
 if(isset($_GET['edit_products'])){
   include('edit_products.php');
 }
+if(isset($_GET['del_product'])){
+  include('delete_product.php');
+  // echo "file exist";
+}
+
+if(isset($_GET['view_categories'])){
+  include('view_categories.php');
+  // echo "file exist";
+}
+if(isset($_GET['view_brands'])){
+  include('view_brands.php');
+  }
+  if(isset($_GET['edit_category'])){
+    include('edit_category.php');
+    }
+    if(isset($_GET['edit_brands'])){
+      include('edit_brands.php');
+      }
+      if(isset($_GET['edit_brands'])){
+        include('edit_brands.php');
+        }
+        if(isset($_GET['delete_category'])){
+          include('delete_category.php');
+          }
+          if(isset($_GET['delete_brands'])){
+            include('delete_brands.php');
+            }
+            if(isset($_GET['list_orders'])){
+              include('list_orders.php');
+              }
+              if(isset($_GET['list_payments'])){
+                include('list_payments.php');
+                }
+                if(isset($_GET['list_users'])){
+                  include('list_users.php');
+                  }
+                  if(isset($_GET['delete_order'])){
+                    include('delete_order.php');
+                    }
+                  
+                    
 ?>
 </div>
 

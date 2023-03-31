@@ -25,8 +25,8 @@ include('../functions/common_functions.php');
   <div class="form-outline mb-4">
     <!-- username -->
     
-  <label for="user" class="form-label">Username</label>
-  <input type="text" id="user" name="user" class="form-control" placeholder="Enter your username" required="required" autocomplete="off">
+  <label for="user_n" class="form-label">Username</label>
+  <input type="text" id="user_n" name="user_n" class="form-control" placeholder="Enter your username" required="required" autocomplete="off">
   </div>
 
   
@@ -54,7 +54,7 @@ include('../functions/common_functions.php');
 // using post method we are going to access data using value 'user_login'
 if(isset($_POST['user_login'])){
   // what value we put in input field save in this variable $user_name
-   $username=$_POST['user'];
+   $username=$_POST['user_n'];
    $user_pass=$_POST['user_pass'];
      // check if username is already in database  
    $select_query="select * from user_table where username='$username'";
@@ -63,18 +63,16 @@ if(isset($_POST['user_login'])){
    $row_data=mysqli_fetch_assoc($result);
    $user_ip=getIPAddress();
  
-  //  cart items
-  $select_item="select * from cart_details where ip_address='$user_ip'";
- $result_item=mysqli_query($con,$select_item);
- $row_items=mysqli_num_rows($result_item);
- 
-    // password_verify built in func in php bc we have hash password
+  //  cart items// password_verify built in func in php bc we have hash password
     // take two parameter (variable that saves input data $user_pass)
     // $row_data=mysqli_fetch_assoc($result);
     // column name in db['user_password']
     // mysqli_fetch_assoc() function returns an associative
     //  array which contains the current row of the result object
-    // checking if both the if condition is true then display otherwise move to else part
+    // checking if both the if condition is true then display otherwise move to else 
+  $select_item="select * from cart_details where ip_address='$user_ip'";
+ $result_item=mysqli_query($con,$select_item);
+ $row_items=mysqli_num_rows($result_item);
     
       // get result 
       if($row_count>0){

@@ -25,6 +25,8 @@ while($row=mysqli_fetch_assoc($result_query)){
      $product_title=$row['product_title'];
     //  for fetching no image [name] or [temp]
      $product_image1=$row['product_image1'];
+    //  $product_image2=$row['product_image2'];
+    //  $product_image3=$row['product_image3'];
      $product_price=$row['product_price'];
      $status=$row['status'];
    $number++;
@@ -49,9 +51,10 @@ while($row=mysqli_fetch_assoc($result_query)){
       <!-- using id $product_id we already fetch from database access data
        from data base and display in form  edit_products is get variable 
       http://localhost/E-website/admin/index.php?edit_products=1-->
-      <td><a href='index.php?edit_products=<?php echo $product_id; ?>' class='text-light'><i class='fa-solid fa-pen-to-square'></i></a></td>
-      <td><a href='' class='text-light'><i class='fa-solid fa-trash'></i></a></td>
-      <td></td>
+      <td><a href='index.php?edit_products=<?php echo $product_id; ?>' class='text-light'>
+      <i class='fa-solid fa-pen-to-square'></i></a></td>
+      <td><a href='index.php?del_product=<?php echo $product_id; ?>' class='text-light'>
+      <i class='fa-solid fa-trash'></i></a></td>
     </tr>
     </tbody>
     

@@ -42,9 +42,17 @@ height:5%;
         <li class="nav-item">
           <a class="nav-link" href="../display_all.php">Products</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="user_registration.php">Register</a>
-        </li>
+        <?php	
+           if(isset($_SESSION['user'])){	
+            echo " <li class='nav-item'>	
+            <a class='nav-link' href='./profile.php'>My Account</a>	
+          </li>";  	
+           }else{	
+            echo " <li class='nav-item'>	
+            <a class='nav-link' href='./user_registration'>Register</a>	
+          </li>";  	
+           }	
+        ?>	
         <li class="nav-item">
           <a class="nav-link" href="#">Contact</a>
         </li>
@@ -77,12 +85,12 @@ height:5%;
 
         if(!isset($_SESSION['user'])){
       echo "<li class='nav-item'>
-      <a class='nav-link'  href='./user_login.php'>Login</a>
+      <a class='nav-link'  href='../users_area/user_login.php'>Login</a>
     </li>";
        
   }else{
           echo "<li class='nav-item'>
-          <a class='nav-link'  href='./logout.php'>Logout</a>
+          <a class='nav-link'  href='../users_area/logout.php'>Logout</a>
         </li>";
         }  
     ?>

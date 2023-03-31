@@ -17,6 +17,33 @@ session_start();
 <!-- font awesome  -->
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="style.css">
+  <style>
+   @media all and (max-width:500px){
+
+.card-img-top {
+  width: 100%;
+  height:200px;
+  object-fit: contain;
+  padding:0px 30px 20px;
+  line-height: 24px;
+
+  /* position:static;
+  transform: rotate(0); */
+  aspect-ratio: 1/1;
+  }
+  .card{
+    display: flex;
+      height:100%;
+      align-self: normal;
+      margin: 10px 20px;
+      flex-direction: column;
+  }
+  .body
+  {
+    color:blue;
+  }
+}
+  </style>
   </head>
   <body>
     <!--navbar -->
@@ -37,9 +64,18 @@ session_start();
         <li class="nav-item">
           <a class="nav-link" href="display_all.php">Products</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="./users_area/user_registration.php">Register</a>
-        </li>
+        <?php	
+           if(isset($_SESSION['user'])){	
+            echo " <li class='nav-item'>	
+            <a class='nav-link' href='./users_area/profile.php'>My Account</a>	
+          </li>";  	
+           }else{	
+            echo " <li class='nav-item'>	
+            <a class='nav-link' href='./users_area/user_registration.php'>Register</a>	
+          </li>";  	
+           }	
+        ?>	
+       
         <li class="nav-item">
           <a class="nav-link" href="#">Contact</a>
         </li>
@@ -102,7 +138,7 @@ cart();
 
 
 <!-- fourth child -->
-<div class="row px-1">
+<div class="row px-1 gy-3">
   <div class="col-md-10">
  <!-- front products -->
   <div class="row">

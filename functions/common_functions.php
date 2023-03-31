@@ -1,3 +1,30 @@
+<style>
+   @media all and (max-width:500px){
+
+.card-img-top {
+  width: 100%;
+  height:200px;
+  object-fit: contain;
+  padding:0px 30px 20px;
+  line-height: 24px;
+
+  /* position:static;
+  transform: rotate(0); */
+  aspect-ratio: 1/1;
+  }
+  .card{
+    display: flex;
+      height:100%;
+      align-self: normal;
+      margin: 10px 20px;
+      flex-direction: column;
+  }
+  .body
+  {
+    color:blue;
+  }
+}
+  </style>
 <?php
 // include('./includes/connect.php');
 
@@ -23,16 +50,19 @@ while($row=mysqli_fetch_assoc($result_query)){
   $product_price=$row['product_price'];
   $categories_id=$row['categories_id'];
   $brand_id=$row['brand_id'];
-  echo "<div class='col-md-4 mb-2' >
+  echo "<div class='col-md-4 col-6  mb-2' >
 
-  <div class='card' style='width: 18rem;'>
+  <div class='card' style='width: 20rem;'>
          <img src='./admin/product_images/$product_image1' class='card-img-top' alt='$product_title'>
          <div class='card-body'>
            <h5 class='card-title'>$product_title</h5>
            <p class='card-text'>$product_description.</p>
+           <div class='text-end'>
            <p class='card-text'>$$product_price</p>
+          
            <a href='index.php?add_to_cart=$product_id' class='btn btn-info'>Add to Cart</a>
            <a href='product_details.php?product_id=$product_id' class='btn btn-secondary'>View More</a>
+           </div>
         </div>
   </div>
 </div>";
@@ -63,16 +93,19 @@ while($row=mysqli_fetch_assoc($result_query)){
   $product_price=$row['product_price'];
   $categories_id=$row['categories_id'];
   $brand_id=$row['brand_id'];
-  echo "<div class='col-md-4 mb-2' >
+  echo "<div class='col-md-4 col-6 mb-2' >
 
-  <div class='card' style='width: 18rem;'>
-         <img src='./admin/product_images/$product_image1' class='card-img-top' alt='$product_title'>
+  <div class='card' style='width: 20rem;'>
+         <img src='./admin/product_images/$product_image1' class='card-img-top img-fit' alt='$product_title'>
          <div class='card-body'>
            <h5 class='card-title'>$product_title</h5>
            <p class='card-text'>$product_description.</p>
+           <div class='text-end'>
            <p class='card-text'>$$product_price</p>
+                 
            <a href='index.php?add_to_cart=$product_id' class='btn btn-info'>Add to Cart</a>
            <a href='product_details.php?product_id=$product_id' class='btn btn-secondary'>View More</a>
+           </div>
         </div>
   </div>
 </div>";
@@ -101,16 +134,19 @@ while($row=mysqli_fetch_assoc($result_query)){
   $product_price=$row['product_price'];
   $categories_id=$row['categories_id'];
   $brand_id=$row['brand_id'];
-  echo "<div class='col-md-4 mb-2' >
+  echo "<div class='col-md-4 col-6 mb-2' >
 
-  <div class='card' style='width: 18rem;'>
-         <img src='./admin/product_images/$product_image1' class='card-img-top' alt='$product_title'>
+  <div class='card' style='width: 20rem;'>
+         <img src='./admin/product_images/$product_image1' class='card-img-top img-fit' alt='$product_title'>
          <div class='card-body'>
            <h5 class='card-title'>$product_title</h5>
            <p class='card-text'>$product_description.</p>
+           <div class='text-end'>
            <p class='card-text'>$$product_price</p>
+          
            <a href='index.php?add_to_cart=$product_id' class='btn btn-info'>Add to Cart</a>
            <a href='product_details.php?product_id=$product_id' class='btn btn-secondary'>View More</a>
+           </div>
         </div>
   </div>
 </div>";
@@ -140,16 +176,19 @@ while($row=mysqli_fetch_assoc($result_query)){
   $product_price=$row['product_price'];
   $categories_id=$row['categories_id'];
   $brand_id=$row['brand_id'];
-  echo "<div class='col-md-4 mb-2' >
+  echo "<div class='col-md-4 col-6 mb-2' >
 
-  <div class='card' style='width: 18rem;'>
-         <img src='./admin/product_images/$product_image1' class='card-img-top' alt='$product_title'>
+  <div class='card' style='width: 20rem;'>
+         <img src='./admin/product_images/$product_image1' class='card-img-top img-fit' alt='$product_title'>
          <div class='card-body'>
            <h5 class='card-title'>$product_title</h5>
            <p class='card-text'>$product_description.</p>
+           <div class='text-end'>
            <p class='card-text'>$$product_price</p>
+          
            <a href='index.php?add_to_cart=$product_id' class='btn btn-info'>Add to Cart</a>
            <a href='product_details.php?product_id=$product_id' class='btn btn-secondary'>View More</a>
+           </div>
         </div>
   </div>
 </div>";
@@ -215,16 +254,19 @@ while($row=mysqli_fetch_assoc($result_query)){
   $product_price=$row['product_price'];
   $categories_id=$row['categories_id'];
   $brand_id=$row['brand_id'];
-  echo "<div class='col-md-4 mb-2' >
+  echo "<div class='col-md-4 col-6 mb-2' >
 
   <div class='card' style='width: 18rem;'>
-         <img src='./admin/product_images/$product_image1' class='card-img-top' alt='$product_title'>
+         <img src='./admin/product_images/$product_image1' class='card-img-top img-fit' alt='$product_title'>
          <div class='card-body'>
            <h5 class='card-title'>$product_title</h5>
            <p class='card-text'>$product_description.</p>
+           <div class='text-end'>
            <p class='card-text'>$$product_price</p>
+           
            <a href='index.php?add_to_cart=$product_id' class='btn btn-info'>Add to Cart</a>
            <a href='product_details.php?product_id=$product_id' class='btn btn-secondary'>View More</a>
+           </div>
         </div>
   </div>
 </div>";
@@ -252,16 +294,18 @@ while($row=mysqli_fetch_assoc($result_query)){
   $product_price=$row['product_price'];
   $categories_id=$row['categories_id'];
   $brand_id=$row['brand_id'];
-  echo "<div class='col-md-4 mb-2' >
+  echo "<div class='col-md-4 col-6 mb-2' >
 
   <div class='card' style='width: 18rem;'>
-         <img src='./admin/product_images/$product_image1' class='card-img-top' alt='$product_title'>
+         <img src='./admin/product_images/$product_image1' class='card-img-top img-fit' alt='$product_title'>
          <div class='card-body'>
            <h5 class='card-title'>$product_title</h5>
            <p class='card-text'>$product_description.</p>
-           <p class='card-text'>$$product_price</p>
-           <a href='index.php?add_to_cart=$product_id' class='btn btn-info'>Add to Cart</a>
+           <div class='text-end'>
+           <p class='card-text'><span>$</span>$product_price</p>
+            <a href='index.php?add_to_cart=$product_id' class='btn btn-info'>Add to Cart</a>
            <a href='index.php' class='btn btn-secondary'>Go Home</a>
+           </div>
         </div>
   </div>
 </div>
@@ -276,10 +320,10 @@ while($row=mysqli_fetch_assoc($result_query)){
   <h4 class='text-center text-info mb-5'>Related Products</h4>
 </div>
 <div class='col-md-6'>
-<img src='./admin/product_images/$product_image2' class='card-img-top' alt='$product_title'>
+<img src='./admin/product_images/$product_image2' class='card-img-top img-fit' alt='$product_title'>
 </div>
 <div class='col-md-6'>
-<img src='./admin/product_images/$product_image3' class='card-img-top' alt='$product_title'>
+<img src='./admin/product_images/$product_image3' class='card-img-top img-fit' alt='$product_title'>
 </div>
 </div>
   </div>
@@ -316,9 +360,9 @@ function getIPAddress() {
 function cart(){
 if(isset($_GET['add_to_cart'])){
 global $con;
-$get_ip_address = getIPAddress();
+$get_ip = getIPAddress();
 $get_product_id=$_GET['add_to_cart'];
-$select_query="select * from cart_details where ip_address='$get_ip_address' and product_id=$get_product_id";
+$select_query="select * from cart_details where ip_address='$get_ip' and product_id=$get_product_id";
 $result_query=mysqli_query($con,$select_query);
 $num_of_row=mysqli_num_rows($result_query);
 if($num_of_row>0){
@@ -327,7 +371,7 @@ if($num_of_row>0){
   echo "<script>window.open('index.php','_self')</script>";
 }else{
   $insert_query="insert into cart_details (product_id,ip_address,quantity)
-  values ($get_product_id,'$get_ip_address','0')";
+  values ($get_product_id,'$get_ip',0)";
   $result_query=mysqli_query($con,$insert_query);
   echo "<script>alert('Item is added successfully')</script>";
   echo "<script>window.open('index.php','_self')</script>";
@@ -340,18 +384,17 @@ function cart_item(){
   if(isset($_GET['add_to_cart'])){
     global $con;
     $get_ip_address = getIPAddress();
-    
-    $select_query="select * from cart_details where ip_address='$get_ip_address'";
+     $select_query="select * from cart_details where ip_address='$get_ip_address'";
     $result_query=mysqli_query($con,$select_query);
     $count_cart_item=mysqli_num_rows($result_query);
     
     }else{
+    
       global $con;
-      $get_ip_address = getIPAddress();
-      
-      $select_query="select * from cart_details where ip_address='$get_ip_address'";
-      $result_query=mysqli_query($con,$select_query);
-      $count_cart_item=mysqli_num_rows($result_query);
+      $get_ip = getIPAddress();
+      $select="select * from cart_details where ip_address='$get_ip'";
+      $result=mysqli_query($con,$select);
+      $count_cart_item=mysqli_num_rows($result);
       
     }
     echo $count_cart_item;
@@ -368,8 +411,8 @@ function cart_item(){
       while($row=mysqli_fetch_array($result)){
         // fetching the product_id using mysqli_fetch_array
         $product_id=$row['product_id'];
-        $select_products="select * from products where product_id='$product_id'";
-        $result_products=mysqli_query($con,  $select_products);
+        $select_pro="select * from products where product_id='$product_id'";
+        $result_products=mysqli_query($con, $select_pro);
         while($row_product_price=mysqli_fetch_array($result_products)){
          $product_price= array($row_product_price['product_price']); //[9,8]
          $product_values= array_sum($product_price); //[17]
@@ -383,17 +426,32 @@ function cart_item(){
 
 function get_user_details(){
  global $con;
- $username = $_SESSION['user'];
- $get_details="select * from user_table where username='$username'";
- $result_query=mysqli_query($con, $get_details);
- while($row_order=mysqli_f){
+ $user= $_SESSION['user'];
+ $get_details="select * from user_table where username='$user'";
+ $result_query=mysqli_query($con,$get_details);
+ while($row_order=mysqli_fetch_array($result_query)){
+  $user_id=$row_order['user_id'];
+  // echo $user_id;
 
+  if(!isset($_GET['edit_account'])){
+    if(!isset($_GET['my_orders'])){
+      if(!isset($_GET['delete_orders'])){
+        $get_orders="select * from user_orders where user_id=$user_id and order_status='pending'";
+        $result_orders=mysqli_query($con,$get_orders);
+        // count the number of row in the table
+        $row_count=mysqli_num_rows($result_orders);
+        if($row_count>0){
+          
+       echo "<h3 class='text-center text-success mt-5 mb-2'>You have <span class='text-danger'>$row_count </span> pending orders</h3>
+       <p class='text-center'><a href='profile.php?my_orders' class='text-dark'>Order Details</a></p>";
+
+        }else{
+          echo "<h3 class='text-center text-success mt-5 mb-2'>You have <span class='text-danger'>0</span> pending orders </h3>
+          <p class='text-center'><a href='../index.php' class='text-dark'>Order Details</a></p>";
+        }
+  }
  }
-
-
 }
-
-
-
-
+ }
+}
 ?>

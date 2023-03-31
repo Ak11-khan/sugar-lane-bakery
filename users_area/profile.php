@@ -29,6 +29,11 @@ height:5%;
   margin:auto;
   
 }
+.edit_img{
+  width: 100px;
+  height: 100px; 
+  object-fit:contain;
+}
 
 
   </style>
@@ -97,12 +102,12 @@ cart();
 
         if(!isset($_SESSION['user'])){
       echo "<li class='nav-item'>
-      <a class='nav-link'  href='./users_area/user_login.php'>Login</a>
+      <a class='nav-link'  href='user_login.php'>Login</a>
     </li>";
        
   }else{
           echo "<li class='nav-item'>
-          <a class='nav-link'  href='./users_area/logout.php'>Logout</a>
+          <a class='nav-link'  href='logout.php'>Logout</a>
         </li>";
         }  
     ?>
@@ -158,7 +163,25 @@ cart();
         </li>
 </ul>
 </div>
-<div class="col-md-10">
+<div class="col-md-10 text-center">
+
+
+<?php
+ $username = $_SESSION['user'];
+get_user_details();
+
+if(isset($_GET['edit_account'])){
+ include('./edit_account.php');
+}
+if(isset($_GET['my_orders'])){
+  include('./user_order.php');
+ }
+ if(isset($_GET['delete_orders'])){
+  include('./delete_account.php');
+ }
+?>
+
+
 
 </div>
 

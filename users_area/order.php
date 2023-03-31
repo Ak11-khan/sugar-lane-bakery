@@ -3,13 +3,10 @@
 include('../includes/connect.php');
 include('../functions/common_functions.php');
 
-
-
 if(isset($_GET['user_id'])){
   // what ever the user id this user is having will be fetch from this table 
     $user_id=$_GET['user_id'];
-  
-  
+   
     // getting total items and total price of all items 
    $get_ip_address=getIPAddress();
    $total_price=0;
