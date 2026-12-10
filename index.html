@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sugar Lane Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="top-bar">Free local delivery on orders over $40 🍪 · This is a demo store, no real orders</div>
+
+  <header class="header">
+    <a href="#" class="logo">Sugar Lane<span>bakery</span></a>
+
+    <nav class="nav">
+      <div class="nav-item has-menu">
+        <a href="#shop">Shop ▾</a>
+        <div class="mega-menu">
+          <a href="#shop" data-jump="cookies">Cookies</a>
+          <a href="#shop" data-jump="cupcakes">Cupcakes</a>
+          <a href="#shop" data-jump="brownies">Brownies</a>
+          <a href="#shop" data-jump="cakes">Cakes</a>
+        </div>
+      </div>
+      <a href="#build-box">Build a box</a>
+      <a href="#our-story">Our story</a>
+    </nav>
+
+    <button class="cart-button" id="open-cart">
+      Cart <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Baked fresh every morning</p>
+      <h1>Little treats,<br>big happy.</h1>
+      <p>Soft cookies, fluffy cupcakes and fudgy brownies, made in small batches with real butter.</p>
+      <div class="hero-buttons">
+        <a href="#shop" class="btn btn-dark">Shop treats</a>
+        <a href="#build-box" class="btn btn-light">Build your own box</a>
+      </div>
+    </div>
+    <div class="hero-art" id="hero-art"></div>
+  </section>
+
+  <!-- Shop -->
+  <section class="shop" id="shop">
+    <div class="section-head">
+      <h2>Fresh out of the oven</h2>
+      <div class="filters" id="filters">
+        <button class="chip active" data-category="all">All</button>
+        <button class="chip" data-category="cookies">Cookies</button>
+        <button class="chip" data-category="cupcakes">Cupcakes</button>
+        <button class="chip" data-category="brownies">Brownies</button>
+        <button class="chip" data-category="cakes">Cakes</button>
+      </div>
+    </div>
+    <div class="product-grid" id="product-grid"></div>
+  </section>
+
+  <!-- Build a box -->
+  <section class="build-box" id="build-box">
+    <div class="box-left">
+      <p class="eyebrow">Can't pick just one?</p>
+      <h2>Build your own<br>cookie box</h2>
+      <p>Pick any 6 cookies for $15. Mix them, double up, it's your box.</p>
+
+      <div class="progress">
+        <div class="progress-bar" id="box-progress"></div>
+      </div>
+      <p class="box-status" id="box-status">0 of 6 picked</p>
+
+      <div class="box-slots" id="box-slots"></div>
+
+      <div class="box-actions">
+        <button class="btn btn-dark" id="add-box" disabled>Add box to cart · $15</button>
+        <button class="link-btn" id="clear-box">Start over</button>
+      </div>
+    </div>
+
+    <div class="box-right" id="box-cookies"></div>
+  </section>
+
+  <!-- Story -->
+  <section class="story" id="our-story">
+    <div class="story-art" id="story-art"></div>
+    <div class="story-text">
+      <h2>From our kitchen to yours</h2>
+      <p>Sugar Lane started with one oven and a family cookie recipe. We still bake everything by hand, in small batches, early in the morning.</p>
+      <ul class="promises">
+        <li>🧈 Real butter, no shortcuts</li>
+        <li>🥚 Fresh eggs from a local farm</li>
+        <li>📦 Packed the same day it's baked</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-art" id="footer-art"></div>
+    <p class="footer-logo">Sugar Lane<span>bakery</span></p>
+    <p>Made with lots of butter by Arfa Khan · A practice project, not a real shop</p>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-head">
+      <h3>Your cart</h3>
+      <button class="close-btn" id="close-cart">×</button>
+    </div>
+
+    <div class="free-delivery" id="free-delivery"></div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="cart-foot">
+      <div class="subtotal">
+        <span>Subtotal</span>
+        <strong id="cart-total">$0.00</strong>
+      </div>
+      <button class="btn btn-dark full" id="checkout">Checkout</button>
+      <p class="checkout-note" id="checkout-note"></p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
